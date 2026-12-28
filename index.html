@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>When &amp; While 練習場</title>
-<meta name="claude:search" content="國中英文文法闖關遊戲，練習過去進行式、when 和 while。學生先看每一關的教學，再答十題過關，共八關，另有六十秒搶答、翻牌配對和教師題庫。橘色主題，橘貓 Tabi 帶路。English grammar game for past continuous, when and while.">
+<meta name="claude:search" content="國中英文文法闖關遊戲，練習過去進行式、when 和 while。學生先看每一關的教學，再答十題過關，共八關，另有動詞三態表、三態加分關、六十秒搶答、翻牌配對和教師題庫。橘色主題，橘貓 Tabi 帶路。English grammar game for past continuous, when and while, with an irregular verb forms table.">
 <meta name="description" content="過去進行式、when 和 while 的教學與闖關練習。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -146,6 +146,11 @@ header .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 button.on{color:var(--panel)}.opts button.right,.opts button.wrong,.stone.ok,.stone.no,.mem button.done{color:var(--panel)}
 .mem button{overflow-wrap:break-word;font-size:clamp(16px,3vw,24px);padding:6px;line-height:1.2}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}.chk input{width:24px;height:24px;accent-color:var(--teal)}
+.vb{margin-bottom:10px;gap:8px}.vb button{padding:4px 12px;font-size:16px}.vc{padding:6px 14px 14px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}#vT th{text-align:left;padding:10px 4px;font-size:15px}#vT thead th{color:var(--soft);border-bottom:3px solid var(--line)}
+#vT .gp th{background:var(--yel);color:#2a1d12;padding:6px 10px}#vT .gp b{font-size:18px}#vT td{padding:7px 4px;border-bottom:1px solid var(--soft);font-weight:700;font-size:20px;line-height:1.25;vertical-align:top}#vT td small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+#vT td:nth-child(2){color:var(--orD)}#vT td:nth-child(4){color:var(--teal)}.cov{width:100%;max-width:120px;padding:0;background:var(--tealBg);border-width:2px}
+@media(max-width:600px){#fs{display:none}#vT td{font-size:15px;padding:7px 3px}#vT th:nth-child(1){width:23%}#vT .gp th{width:auto}#vT th:nth-child(4){width:28%}.vc{padding:4px 10px 10px}#vT th{font-size:14px}}
 #fs{border-color:var(--line)}#qCard{scroll-margin-top:84px}h1 span{white-space:nowrap}h1{font-size:clamp(32px,4.6vw,48px)}@media(max-width:600px){#tabs{gap:6px}#tabs button,#fs{padding:6px 11px}}
 @media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.scene{order:-1}.path{gap:3px}.stone{border-width:2px;font-size:13px}}
 </style>
@@ -168,13 +173,17 @@ button.on{color:var(--panel)}.opts button.right,.opts button.wrong,.stone.ok,.st
 <path d="M356 188H464M370 188V250M450 188V250" stroke="#2a1d12" stroke-width="10" stroke-linecap="round"/><g class="ph1"><path d="M376 184q2-34 34-34t34 34z" fill="#ffd23f" stroke="#2a1d12" stroke-width="5" stroke-linejoin="round"/><circle cx="410" cy="168" r="9" fill="#fff7ea" stroke="#2a1d12" stroke-width="4"/><path d="M364 146q0-18 46-18t46 18q0 8-10 8t-12-9q-24-6-48 0q-2 9-12 9t-10-8z" fill="#f2891d" stroke="#2a1d12" stroke-width="5" stroke-linejoin="round"/></g>
 <g class="r"><path d="M352 126l-14-12M376 108l-6-18M410 102V82M444 108l6-18M466 126l10-12" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><text x="410" y="66" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="32" fill="#ffd23f">RING!</text></g></svg><div class="cap"><label for="time"><span>拉動時間，看看 8:30 發生什麼事</span></label><input type="range" id="time" min="0" max="59" value="10"><b class="en" id="capE">Tabi was sleeping.</b><span id="capZ">Tabi 正在睡覺。</span></div></div>
 </div></header>
-<nav aria-label="練習區"><div class="wrap"><div id="tabs"><button data-t="quest" class="on">闖關</button><button data-t="learn">教學</button><button data-t="race">搶答</button><button data-t="mem">翻牌</button></div>
+<nav aria-label="練習區"><div class="wrap"><div id="tabs"><button data-t="quest" class="on">闖關</button><button data-t="learn">教學</button><button data-t="verbs">三態表</button><button data-t="race">搶答</button><button data-t="mem">翻牌</button></div>
 <button id="fs" aria-label="全螢幕"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="fsT">全螢幕</span></button></div></nav>
 <main class="band"><div class="wrap">
 <section id="quest"><h2>Tabi 闖關地圖</h2><p class="sub">每關先看教學，再答 10 題。有 3 顆愛心，答對 8 題以上就過關，打開下一關。</p><div class="card" id="qCard"></div>
 <details class="teacher"><summary>教師專區：題庫、答案、開放全部關卡</summary><label class="chk"><input type="checkbox" id="all">在這台裝置開放全部關卡</label>
 <div class="row" style="margin:8px 0"><label for="bankSel">題庫：</label><select id="bankSel"></select><button id="copyBank">複製題庫與答案</button><span id="copyMsg"></span></div><ol id="bankList" class="en"></ol></details></section>
 <section id="learn" hidden><h2>教學</h2><p class="sub">八個重點，和八關一一對應。點標題打開。</p><div id="learnList"></div></section>
+<section id="verbs" hidden><h2>動詞三態表</h2><p class="sub">when 後面用過去式，was / were 後面用 V-ing。先遮住一欄自己背，再點問號看答案。</p>
+<div class="row vb" id="vG" aria-label="選擇組別"></div><div class="row vb" id="vH" aria-label="遮住欄位"></div>
+<div class="card vc"><table id="vT"></table></div>
+<div class="row" style="margin-top:20px"><button id="vGo" class="go">挑戰三態 10 題</button><button id="vMem">玩過去式翻牌</button><button id="vCopy">複製三態表</button><span id="vMsg"></span></div></section>
 <section id="race" hidden><h2>時光機搶答</h2><p class="sub">60 秒內答越多越好，幫 Tabi 走到魚乾那裡。</p><div class="race"><div class="card"><div class="track"><svg class="cat" id="rCat" viewBox="0 0 90 70"><ellipse cx="50" cy="48" rx="30" ry="18" fill="#f7a440" stroke="#2a1d12" stroke-width="3"/><circle cx="28" cy="34" r="20" fill="#f7a440" stroke="#2a1d12" stroke-width="3"/><path d="M12 24 L14 6 L26 16Z M32 16 L44 6 L44 26Z" fill="#f7a440" stroke="#2a1d12" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="34" r="3" fill="#2a1d12"/><circle cx="34" cy="34" r="3" fill="#2a1d12"/><path d="M78 44 q10 -8 6 -20" stroke="#2a1d12" stroke-width="6" fill="none" stroke-linecap="round"/></svg><svg class="fish" viewBox="0 0 60 30"><path d="M4 15 Q20 0 40 15 Q20 30 4 15Z M40 15 L56 4 L56 26Z" fill="#7fb6c9" stroke="#2a1d12" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="13" r="2.5" fill="#2a1d12"/></svg></div><div id="rBody"></div></div><div class="stat"><div>剩餘時間<b id="rTime">60</b></div><div>分數<b id="rScore">0</b></div><div>連續答對<b id="rStreak">0</b></div></div></div></section>
 <section id="mem" hidden><h2>翻牌配對</h2><div class="row" id="mDecks" style="margin:10px 0"></div><p class="sub" id="mHint"></p><div class="meta"><span id="mMoves"></span><span id="mLeft"></span><button id="mNew" class="go">重新洗牌</button></div><div class="mem" id="mGrid"></div><p class="fb ok" id="mFb"></p></section>
 </div></main>
@@ -337,7 +346,7 @@ const LEVELS=[
  tl:{long:"I was sleeping",point:"the phone rang"},
  cards:[["長動作（正在做）","was / were + V-ing"],["短動作（突然發生）","過去簡單式 rang, came, saw"]],
  eg:[["I was sleeping when the phone rang.","電話響的時候，我正在睡覺。"],["When the phone rang, I was sleeping.","意思相同，When 放句首要加逗號。"]],
- tip:"如果兩件事是一件接一件，兩邊都用過去簡單式：When I saw the dog, I ran away.（我一看到狗就跑走了。）"},
+ tip:"如果兩件事是一件接一件，兩邊都用過去簡單式：When I saw the dog, I ran away.（我一看到狗就跑走了。）",v3:1},
 {id:"while",place:"公園",col:"#c6ec9e",name:"while：長動作進行中",short:"While I was walking home, it started to rain.",
  rule:["while","過去進行式"],zh:"while 是「在……的期間」，後面接長動作，用過去進行式。",
  tl:{long:"Mom was cooking",long2:"Dad was washing the car"},
@@ -367,20 +376,41 @@ zh:{name:"英文 ↔ 中文",hint:"注意「正在」：有「正在」的是 wa
 ["the phone rang","電話響了"],["I was sleeping","我正在睡覺"],["I slept","我睡了"],["it was raining","正在下雨"],["it started to rain","開始下雨"],["we were eating","我們正在吃"],["we ate","我們吃了"],["she was singing","她正在唱歌"],["the lights went out","燈熄了"],["he came home","他回到家"],["they were talking","他們正在聊天"],["he fell asleep","他睡著了"]]}
 };
 
+/* ========== 動詞三態表 [組別, 原形, 過去式, 過去分詞, V-ing, 中文]（照同樣格式加一行就會出現） ========== */
+const V3=[
+["AAA","cut","cut","cut","cutting","切"],["AAA","put","put","put","putting","放"],["AAA","hit","hit","hit","hitting","打、撞"],["AAA","let","let","let","letting","讓"],["AAA","shut","shut","shut","shutting","關上"],["AAA","hurt","hurt","hurt","hurting","受傷"],["AAA","read","read","read","reading","閱讀"],
+["ABB","buy","bought","bought","buying","買"],["ABB","bring","brought","brought","bringing","帶來"],["ABB","think","thought","thought","thinking","想"],["ABB","teach","taught","taught","teaching","教"],["ABB","catch","caught","caught","catching","抓、接"],["ABB","tell","told","told","telling","告訴"],["ABB","find","found","found","finding","找到"],["ABB","have","had","had","having","有、吃"],["ABB","make","made","made","making","做"],["ABB","hear","heard","heard","hearing","聽到"],["ABB","say","said","said","saying","說"],["ABB","leave","left","left","leaving","離開"],["ABB","sleep","slept","slept","sleeping","睡覺"],["ABB","meet","met","met","meeting","遇見"],["ABB","lose","lost","lost","losing","遺失"],["ABB","sit","sat","sat","sitting","坐"],["ABB","stand","stood","stood","standing","站"],["ABB","get","got","got/gotten","getting","得到"],
+["ABC","be","was/were","been","being","是"],["ABC","do","did","done","doing","做"],["ABC","go","went","gone","going","去"],["ABC","see","saw","seen","seeing","看見"],["ABC","eat","ate","eaten","eating","吃"],["ABC","take","took","taken","taking","拿"],["ABC","give","gave","given","giving","給"],["ABC","write","wrote","written","writing","寫"],["ABC","drive","drove","driven","driving","開車"],["ABC","ride","rode","ridden","riding","騎"],["ABC","speak","spoke","spoken","speaking","說（語言）"],["ABC","break","broke","broken","breaking","打破"],["ABC","fall","fell","fallen","falling","掉落、跌倒"],["ABC","begin","began","begun","beginning","開始"],["ABC","ring","rang","rung","ringing","（鈴）響"],["ABC","sing","sang","sung","singing","唱歌"],["ABC","swim","swam","swum","swimming","游泳"],["ABC","drink","drank","drunk","drinking","喝"],["ABC","know","knew","known","knowing","知道"],["ABC","draw","drew","drawn","drawing","畫"],["ABC","wake","woke","woken","waking","醒來"],["ABC","lie","lay","lain","lying","躺"],
+["ABA","come","came","come","coming","來"],["ABA","become","became","become","becoming","變成"],["ABA","run","ran","run","running","跑"],
+["規則","call","called","called","calling","打電話、叫"],["規則","start","started","started","starting","開始"],["規則","walk","walked","walked","walking","走路"],["規則","dance","danced","danced","dancing","跳舞"],["規則","study","studied","studied","studying","念書"],["規則","cry","cried","cried","crying","哭"],["規則","stop","stopped","stopped","stopping","停止"],["規則","shop","shopped","shopped","shopping","購物"]
+];
+const V3G={AAA:"三個都一樣",ABB:"後兩個一樣",ABC:"三個都不同",ABA:"頭尾一樣",規則:"加 ed，過去式和過去分詞一樣"};
+const V3Q=V3.flatMap(v=>[[2,"過去式"],[3,"過去分詞"]].filter(([i])=>!v[i].includes("/")).map(([i,n])=>{
+ const [g,b,,,ing,zh]=v,a=v[i],ed={lie:"lain",be:"beed",see:"seeing",wake:"waking"}[b]||b+(b.endsWith("e")?"d":"ed");
+ const w=[...new Set([v[5-i],ed,ing,b])].filter(x=>x!==a&&!x.includes("/")).slice(0,2);
+ return [`${b}（${n}）→ ___`,a,[a,...w],zh,`${b} – ${v[2]} – ${v[3]}，屬於 ${g} 組：${V3G[g]}。`,[b,v[2].replace("/",", "),v[3].replace("/",", ")].join(", ")]}));
+const BONUS={id:"v3",place:"動詞寶庫",col:"#ffe08a",name:"動詞三態",short:"go – went – gone，隨時可以挑戰",
+ rule:["過去式","when"],zh:"when 後面的短動作要用過去式，所以動詞三態一定要熟。照「長相」分組，背起來更快。",
+ cards:[["AAA 三個都一樣","cut – cut – cut"],["ABB 後兩個一樣","leave – left – left"],["ABC 三個都不同","go – went – gone"],["ABA 頭尾一樣","come – came – come"],["規則變化，加 ed","call – called – called"]],
+ eg:[["The phone rang when I was sleeping.","rang 是 ring 的過去式：ring – rang – rung。"],["The lights went out while we were eating.","went 是 go 的過去式：go – went – gone。"]],
+ tip:"過去進行式用不到過去分詞，它用在完成式（have gone）和被動式（was broken）。不要寫成 I was gone home。",v3:1};
+
 /* ---------- 題庫整理 ---------- */
 const fill=a=>a.map(([s,a,o,zh,ex])=>({k:"fill",s,a,o,zh,ex}));
 const BANKS={
  pc:fill(PC),ing:ING.map(([w,a,o,ex])=>({k:"ing",s:w+" → ___",w,a,o,ex})),nq:fill(NQ),when:fill(WHEN),while:fill(WHILE),pick:fill(PICK),
  order:ORDER.map(([c,zh,ex])=>({k:"order",s:"",p:c.split("|"),a:c.replaceAll("|"," "),zh,ex})),
- boss:MIX.map(([a,b,c,ex])=>({k:"mix",s:"",a,o:[a,b,c],ex}))};
-const ASK={fill:"選出正確的答案。",ing:"這個動詞加 ing 要怎麼寫？",order:"照中文的意思，點字卡排出句子。",mix:"哪一句是對的？"};
+ boss:MIX.map(([a,b,c,ex])=>({k:"mix",s:"",a,o:[a,b,c],ex})),
+ v3:V3Q.map(([s,a,o,zh,ex,say])=>({k:"v3",s,a,o,zh,ex,say}))};
+const lvOf=i=>i<0?BONUS:LEVELS[i],lab=i=>i<0?"加分關":`第 ${i+1} 關`;
+const ASK={fill:"選出正確的答案。",ing:"這個動詞加 ing 要怎麼寫？",order:"照中文的意思，點字卡排出句子。",mix:"哪一句是對的？",v3:"選出正確的動詞形式。"};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const take=(b,n)=>shuf(b).slice(0,n);
 const typable=q=>q.k==="ing"||q.s.includes("(");
 const split=a=>a.split("…"),nice=a=>a.replace("…"," ... ");
-const fullText=q=>{if(q.k==="mix"||q.k==="order")return q.a;if(q.k==="ing")return q.w+", "+q.a;const p=split(q.a);let i=0;return q.s.replace(/ \([a-z ]+\)/,"").replace(/___/g,()=>p[i++])};
+const fullText=q=>{if(q.k==="mix"||q.k==="order")return q.a;if(q.k==="ing")return q.w+", "+q.a;if(q.k==="v3")return q.say;const p=split(q.a);let i=0;return q.s.replace(/ \([a-z ]+\)/,"").replace(/___/g,()=>p[i++])};
 const fmt=(q,done)=>{
  if(q.k==="mix"||q.k==="order")return done?esc(q.a):"";
  const p=split(q.a);let i=0,h=esc(done?q.s.replace(/ \([a-z ]+\)/,""):q.s);
@@ -406,12 +436,13 @@ const lessonHTML=L=>`<p class="lead">${L.zh}</p>
  <div class="formula en"><b>${esc(L.rule[0])}</b><i>+</i><b>${esc(L.rule[1])}</b></div>${tline(L.tl)}
  <div class="lc">${L.cards.map(c=>`<div><span>${esc(c[0])}</span><b class="en">${esc(c[1])}</b></div>`).join("")}</div>
  <ul class="eg">${L.eg.map(e=>`<li><div><b class="en">${esc(e[0])}</b><span>${esc(e[1])}</span></div>${sayBtn(e[0])}</li>`).join("")}</ul>
- <p class="tip"><b>小提醒：</b>${esc(L.tip)}</p>`;
+ <p class="tip"><b>小提醒：</b>${esc(L.tip)}</p>${L.v3?`<p><button data-go="verbs">打開動詞三態表</button></p>`:""}`;
 
 /* ---------- 分頁 ---------- */
-const TABS=["quest","learn","race","mem"],tabs=[...document.querySelectorAll("#tabs button")];
+const TABS=["quest","learn","verbs","race","mem"],tabs=[...document.querySelectorAll("#tabs button")];
 const show=t=>{tabs.forEach(b=>b.classList.toggle("on",b.dataset.t===t));TABS.forEach(id=>$(id).hidden=id!==t);if(t!=="race")raceIntro()};
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){show(b.dataset.go);$(b.dataset.go).scrollIntoView()}});
 $("learnList").innerHTML=LEVELS.map((L,i)=>`<details class="card les" ${i?"":"open"}><summary><span class="num" style="background:${L.col}">${i+1}</span>${esc(L.name)}</summary>${lessonHTML(L)}<button class="go" data-lv="${i}">去闖第 ${i+1} 關</button></details>`).join("");
 $("learnList").querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{show("quest");const i=+b.dataset.lv;if(open(i))intro(i);else{menu();note(`先通過第 ${i} 關，才能進第 ${i+1} 關。`)}$("quest").scrollIntoView()});
 
@@ -424,26 +455,27 @@ const note=t=>{$("note").textContent=t};
 const starTxt=n=>"★".repeat(n)+"☆".repeat(3-n);
 const menu=()=>{S=null;const cur=LEVELS.findIndex((L,i)=>open(i)&&!P.stars[L.id]);
  $("qCard").innerHTML=`<div class="map">${LEVELS.map((L,i)=>{const o=open(i),s=P.stars[L.id]||0;
-  return `<button class="lv" data-i="${i}" ${o?"":"disabled"} style="--c:${L.col}"><span class="num">${o?i===cur?MINI:i+1:LOCK}</span><span class="t"><small>第 ${i+1} 關・${L.place}</small><b>${esc(L.name)}</b><em>${o?s?starTxt(s):esc(L.short):"通過上一關就會打開"}</em></span></button>`}).join("")}</div><p class="fb" id="note" aria-live="polite"></p>`;
+  return `<button class="lv" data-i="${i}" ${o?"":"disabled"} style="--c:${L.col}"><span class="num">${o?i===cur?MINI:i+1:LOCK}</span><span class="t"><small>第 ${i+1} 關・${L.place}</small><b>${esc(L.name)}</b><em>${o?s?starTxt(s):esc(L.short):"通過上一關就會打開"}</em></span></button>`}).join("")}<button class="lv" data-i="-1" style="--c:${BONUS.col}"><span class="num">＋</span><span class="t"><small>加分關・${BONUS.place}</small><b>${BONUS.name}</b><em>${P.stars.v3?starTxt(P.stars.v3):esc(BONUS.short)}</em></span></button></div><p class="fb" id="note" aria-live="polite"></p>`;
  $("qCard").querySelectorAll(".lv").forEach(b=>b.onclick=()=>intro(+b.dataset.i));
  if(LEVELS.every(L=>P.stars[L.id]))note("全部通關！Tabi 封你為時光大師。再玩一次，拿滿三顆星吧！")};
-const intro=i=>{S=null;const L=LEVELS[i];
- $("qCard").innerHTML=`<div class="stage" style="background:${L.col}"><h3>第 ${i+1} 關・${L.place}</h3><b>先學再闖關</b></div><h3 class="lt">${esc(L.name)}</h3>${lessonHTML(L)}<div class="row"><button class="go" id="start">我學會了，開始闖關</button><button class="quiet" id="back">回地圖</button></div>`;
+const intro=i=>{S=null;const L=lvOf(i);
+ $("qCard").innerHTML=`<div class="stage" style="background:${L.col}"><h3>${lab(i)}・${L.place}</h3><b>先學再闖關</b></div><h3 class="lt">${esc(L.name)}</h3>${lessonHTML(L)}<div class="row"><button class="go" id="start">我學會了，開始闖關</button><button class="quiet" id="back">回地圖</button></div>`;
  $("start").onclick=()=>start(i);$("back").onclick=menu;$("qCard").scrollIntoView()};
 const make=id=>{const b=BANKS[id],ty=q=>({...q,type:1});
  if(id==="order")return take(b,10);
  if(id==="boss")return [...take(b,5),...take([...BANKS.pc,...BANKS.when,...BANKS.while].filter(typable),5).map(ty)];
  if(id==="pick")return take(b,10);
+ if(id==="v3")return take(b,10).map((q,i)=>i<6?q:ty(q));
  const n=id==="ing"?5:3,p=take(b,10),t=p.filter(typable).slice(0,n);
  return [...p.filter(q=>!t.includes(q)),...t.map(ty)]};
-const start=i=>{S={lv:i,Q:make(LEVELS[i].id).map(q=>q.o?{...q,o:shuf(q.o)}:{...q,mix:mixed(q.p)}),i:0,ok:0,hearts:HEARTS,marks:[],wrong:[]};draw();$("qCard").scrollIntoView()};
+const start=i=>{S={lv:i,Q:make(lvOf(i).id).map(q=>q.o?{...q,o:shuf(q.o)}:{...q,mix:mixed(q.p)}),i:0,ok:0,hearts:HEARTS,marks:[],wrong:[]};draw();$("qCard").scrollIntoView()};
 const mixed=p=>{let r;do r=shuf(p);while(r.join()===p.join());return r};
 const optsHTML=q=>{const long=q.o.some(o=>o.length>9);return `<div class="opts ${q.k==="mix"?"sent":long?"long":""}">${q.o.map(o=>`<button class="en" data-o="${esc(o)}">${esc(nice(o))}</button>`).join("")}</div>`};
 const path=()=>`<div class="path" aria-label="進度">${S.Q.map((q,i)=>`<div class="stone ${S.marks[i]||""} ${i===S.i?"here":""}">${i===S.i?MINI:""}${i+1}</div>`).join("")}</div>`;
 const draw=()=>{
  if(S.hearts<=0||S.i>=S.Q.length)return finish();
- const q=S.Q[S.i],L=LEVELS[S.lv];let done=false;
- $("qCard").innerHTML=`<div class="stage" style="background:${L.col}"><h3>第 ${S.lv+1} 關・${L.place}</h3><div class="hud"><span role="img" aria-label="愛心 ${S.hearts} 顆">${[0,1,2].map(i=>`<span class="heart ${i<S.hearts?"":"off"}">♥</span>`).join("")}</span><span>魚乾 ${S.ok}</span></div></div>${path()}
+ const q=S.Q[S.i],L=lvOf(S.lv);let done=false;
+ $("qCard").innerHTML=`<div class="stage" style="background:${L.col}"><h3>${lab(S.lv)}・${L.place}</h3><div class="hud"><span role="img" aria-label="愛心 ${S.hearts} 顆">${[0,1,2].map(i=>`<span class="heart ${i<S.hearts?"":"off"}">♥</span>`).join("")}</span><span>魚乾 ${S.ok}</span></div></div>${path()}
  <div class="ask">${q.type?"打字題：把動詞改成正確的形式。":ASK[q.k]}</div>
  ${q.k==="order"?`<div class="q en line" id="line"></div>`:`<div class="q en" id="qText">${fmt(q)}</div>`}
  ${q.zh?`<div class="zh">${esc(q.zh)}</div>`:""}
@@ -470,10 +502,10 @@ const draw=()=>{
    $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{used.push(+b.dataset.c);re()})};
   re();$("send").onclick=()=>check(used.map(i=>q.mix[i]).join(" "))}};
 const norm=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/n't\b/g," not").replace(/\s+/g," ").trim();
-const finish=()=>{const {lv,ok,wrong}=S,n=S.Q.length,win=S.hearts>0,L=LEVELS[lv],st=win?ok===n?3:ok===n-1?2:1:0;
+const finish=()=>{const {lv,ok,wrong}=S,n=S.Q.length,win=S.hearts>0,L=lvOf(lv),st=win?ok===n?3:ok===n-1?2:1:0;
  if(st>(P.stars[L.id]||0)){P.stars[L.id]=st;save()}
- const last=lv===LEVELS.length-1;
- $("qCard").innerHTML=`<div class="result"><p class="sub">第 ${lv+1} 關・${esc(L.name)}</p><div class="big">${win?"過關！":"再試一次"}</div><div class="st" role="img" aria-label="${st} 顆星">${starTxt(st)}</div><p><b>${win?`答對 ${ok} / ${n} 題，收集 ${ok} 條魚乾。${last?"魔王被打敗了，Tabi 封你為時光大師！":"下一關打開了！"}`:"三顆愛心用完了。看看下面的解說，再挑戰一次！"}</b></p>
+ const last=lv<0||lv===LEVELS.length-1;
+ $("qCard").innerHTML=`<div class="result"><p class="sub">${lab(lv)}・${esc(L.name)}</p><div class="big">${win?"過關！":"再試一次"}</div><div class="st" role="img" aria-label="${st} 顆星">${starTxt(st)}</div><p><b>${win?`答對 ${ok} / ${n} 題，收集 ${ok} 條魚乾。${lv<0?"三態越熟，when 的題目就越簡單！":last?"魔王被打敗了，Tabi 封你為時光大師！":"下一關打開了！"}`:"三顆愛心用完了。看看下面的解說，再挑戰一次！"}</b></p>
  <div class="row" style="justify-content:center">${win&&!last?'<button class="go" id="nl">前往下一關</button>':""}<button id="again" class="${win?"":"go"}">重玩這關（題目會換）</button><button id="les">看教學</button><button id="mp" class="quiet">回地圖</button></div>
  ${wrong.length?`<h3 class="lt">複習錯的題目</h3><ol class="review">${wrong.map(w=>`<li><span class="en">${fmt(w.q,1)}</span><small>你的答案：${esc(nice(w.you))}。${esc(w.q.ex)}</small></li>`).join("")}</ol>`:""}</div>`;
  if($("nl"))$("nl").onclick=()=>intro(lv+1);$("again").onclick=()=>start(lv);$("les").onclick=()=>intro(lv);$("mp").onclick=menu;S=null};
@@ -506,8 +538,22 @@ const mem=()=>{clearTimeout(mt);up=[];mv=0;left=6;const D=DECKS[dk];
 const stat=()=>{$("mMoves").textContent=`翻牌次數：${mv}`;$("mLeft").textContent=`剩下 ${left} 對`};
 $("mNew").onclick=mem;
 
+/* ---------- 三態表 ---------- */
+DECKS.v3={name:"原形 ↔ 過去式",hint:"把動詞原形和過去式配成一對，AAA 組不會出現。",pairs:V3.filter(v=>v[1]!==v[2]&&!v[2].includes("/")).map(v=>[v[1],v[2]])};
+let vg="all",vh={};const COL=["","原形","過去式","過去分詞","V-ing"];
+const verbs=()=>{
+ $("vG").innerHTML=["all",...Object.keys(V3G)].map(g=>`<button data-g="${g}" class="${g===vg?"on":""}">${g==="all"?"全部":g}</button>`).join("");
+ $("vH").innerHTML=[1,2,3,4].map(i=>`<button data-h="${i}" class="${vh[i]?"on":""}" aria-pressed="${!!vh[i]}">遮${COL[i]}</button>`).join("");
+ $("vT").innerHTML=`<thead><tr>${COL.slice(1).map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead>`+Object.keys(V3G).filter(g=>vg==="all"||g===vg).map(g=>`<tbody><tr class="gp"><th colspan="4" scope="rowgroup"><b class="en">${g}</b> ${V3G[g]}</th></tr>${V3.filter(v=>v[0]===g).map(v=>`<tr>${[1,2,3,4].map(i=>{const t=esc(v[i]).replace("/","/<wbr>");return `<td class="en">${vh[i]?`<button class="cov" aria-label="看答案">?</button><span hidden>${t}</span>`:`<span>${t}</span>`}${i===1?`<small>${esc(v[5])}</small>`:""}</td>`}).join("")}</tr>`).join("")}</tbody>`).join("");
+ $("vG").querySelectorAll("button").forEach(b=>b.onclick=()=>{vg=b.dataset.g;verbs()});
+ $("vH").querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=b.dataset.h;vh[i]=!vh[i];verbs()});
+ $("vT").querySelectorAll(".cov").forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()})};
+verbs();
+$("vGo").onclick=()=>{show("quest");start(-1)};$("vMem").onclick=()=>{dk="v3";mem();show("mem");$("mem").scrollIntoView()};
+$("vCopy").onclick=async()=>{const t="組別\t原形\t過去式\t過去分詞\tV-ing\t中文\n"+V3.map(v=>v.join("\t")).join("\n");try{await navigator.clipboard.writeText(t);$("vMsg").textContent="已複製，貼到 Word、Excel 或 Google 試算表會變成表格。"}catch(e){$("vMsg").textContent="這個瀏覽器不能自動複製，請直接選取表格。"}};
+
 /* ---------- 教師專區 ---------- */
-$("bankSel").innerHTML=LEVELS.map((L,i)=>`<option value="${L.id}">第 ${i+1} 關 ${esc(L.name)}（${BANKS[L.id].length} 題）</option>`).join("");
+$("bankSel").innerHTML=LEVELS.map((L,i)=>`<option value="${L.id}">第 ${i+1} 關 ${esc(L.name)}（${BANKS[L.id].length} 題）</option>`).join("")+`<option value="v3">加分關 ${BONUS.name}（${BANKS.v3.length} 題）</option>`;
 const paper=id=>BANKS[id].map((q,i)=>{if(q.k==="order")return{t:"重組："+[...q.p].sort((a,b)=>a.toLowerCase()<b.toLowerCase()?-1:1).join(" / "),zh:q.zh,ans:q.a};
  const s=[...q.o].sort(),r=i%s.length,o=[...s.slice(r),...s.slice(0,r)];return{t:q.k==="mix"?"選出正確的句子：":q.s,zh:q.zh||"",o:o.map(nice),ans:"ABC"[o.indexOf(q.a)]+"（"+nice(q.a)+"）"}});
 const bank=()=>{$("copyMsg").textContent="";$("bankList").innerHTML=paper($("bankSel").value).map(p=>`<li>${esc(p.t)}${p.o?`<br><small>${p.o.map((x,j)=>`(${"ABC"[j]}) ${esc(x)}`).join("　")}</small>`:""}<br><b>${esc(p.ans)}</b></li>`).join("")};
