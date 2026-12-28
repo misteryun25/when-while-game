@@ -1,2 +1,28 @@
-# when-while-game
-When &amp; While 練習場：過去進行式、when 和 while 的國中英文闖關遊戲
+# When & While 練習場
+
+學生直接玩：**https://misteryun25.github.io/when-while-game/**
+
+過去進行式、when 和 while 的國中英文闖關遊戲，由 Tabi 帶路。每關先看教學，再答 10 題，答對 8 題以上過關。
+
+關鍵字：過去進行式、past continuous、when、while、was / were + V-ing、文法遊戲、國中英語
+
+## 關卡與題庫（共 103 題）
+
+| 關卡 | 內容 | 程式裡的名稱 | 題數 |
+| --- | --- | --- | --- |
+| 1 | 過去進行式 was / were + V-ing | `PC` | 12 |
+| 2 | 動詞怎麼加 ing | `ING` | 16 |
+| 3 | 否定句和問句 | `NQ` | 12 |
+| 4 | when：短動作突然發生 | `WHEN` | 13 |
+| 5 | while：長動作進行中 | `WHILE` | 12 |
+| 6 | when 還是 while？ | `PICK` | 14 |
+| 7 | 句子重組 | `ORDER` | 12 |
+| 8 | 魔王總複習（另外混入第 1、4、5 關的打字題） | `MIX` | 12 |
+
+另有 60 秒搶答、翻牌配對，以及教師專區（複製題庫與答案、開放全部關卡）。
+
+## 修改題目
+
+所有內容都在 `index.html`。題庫在 `<script>` 的最前面，照同樣格式加一行，就會自動出現在遊戲和教師專區。教學文字在 `LEVELS`。
+
+過關紀錄只存在學生自己的裝置上，不會傳到任何地方。

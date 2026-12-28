@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When &amp; While 練習場</title>
+<meta name="claude:search" content="國中英文文法闖關遊戲，練習過去進行式、when 和 while。學生先看每一關的教學，再答十題過關，共八關，另有六十秒搶答、翻牌配對和教師題庫。橘色主題，橘貓 Tabi 帶路。English grammar game for past continuous, when and while.">
+<meta name="description" content="過去進行式、when 和 while 的教學與闖關練習。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff4e2,#1d1a16);--panel:light-dark(#ffffff,#2a2520);--ink:light-dark(#2a1d12,#fbeedd);--soft:light-dark(#7a5e45,#c9b39b);
+--or:#f2891d;--orD:light-dark(#c4610a,#ffb35c);--teal:light-dark(#0f6e72,#5fd0c9);--tealBg:light-dark(#d7f0ee,#16393a);
+--yel:#ffd23f;--ok:light-dark(#1d8a4b,#5fe08f);--bad:light-dark(#c8371e,#ff7a63);--line:light-dark(#2a1d12,#fbeedd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Noto Sans TC','Baloo 2',sans-serif;overflow-x:clip}
+.en{font-family:'Baloo 2','Noto Sans TC',sans-serif}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--or);color:#2a1d12}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:900}
+header p{margin:0;font-size:18px;font-weight:500;max-width:34em}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line)}
+nav .wrap{display:flex;gap:8px;align-items:center;padding:10px max(5vw,16px);max-width:none}
+#tabs{display:flex;gap:8px;overflow-x:auto;flex:1;padding:4px 0}
+#fs{display:inline-flex;align-items:center;gap:6px;background:var(--yel);color:#2a1d12}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;z-index:9;max-width:520px;margin:0 auto;background:#2a1d12;color:#fff7ea;border-radius:16px;padding:14px 18px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{font-size:22px;line-height:1.2;padding:8px 16px;min-height:52px}
+.chip small{display:block;font-size:14px;font-weight:500}
+.chip.pick{background:var(--yel);color:#2a1d12;transform:translateY(-3px);box-shadow:0 5px 0 var(--line)}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.shake{animation:shake .18s 2;border-color:var(--bad)}
+@media(max-width:600px){#fsT{display:none}.box b{font-size:17px}.box{min-height:104px}.c5{grid-template-columns:repeat(3,minmax(0,1fr))}.in i{font-size:14px;padding:1px 6px}.chip{font-size:19px;padding:6px 12px}}
+nav button{flex:none}
+button{font:inherit;font-weight:700;min-height:44px;border-radius:14px;border:3px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.go{background:var(--or);color:#2a1d12}
+section[hidden]{display:none}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:6px 6px 0 var(--line)}
+.q{font-size:clamp(22px,4vw,32px);font-weight:700;margin:6px 0 18px;line-height:1.3}
+.q .blank{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--or);text-align:center;color:var(--orD)}
+.q .clue{background:var(--yel);color:#2a1d12;border-radius:8px;padding:0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.opts button{font-family:'Baloo 2',sans-serif;font-size:26px;min-height:64px}
+.opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--soft);margin-bottom:6px}
+.bar{height:14px;background:var(--tealBg);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.fb{min-height:1.6em;font-weight:700;margin-top:14px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+input[type=text]{font:700 24px 'Baloo 2',sans-serif;padding:8px 14px;border:3px solid var(--line);border-radius:14px;width:9em;background:var(--panel);color:var(--ink)}
+.result{text-align:center}
+.big{font:800 clamp(56px,12vw,96px)/1 'Baloo 2',sans-serif;color:var(--orD)}
+.review{text-align:left;margin-top:18px}
+.review li{margin:6px 0}
+.say{border-width:2px;min-height:44px;padding:4px 12px;font-size:15px}
+.lv{margin:0 0 10px;font-size:20px}.routes+.lv{margin-top:24px}
+.ask{font-weight:700;color:var(--soft);font-size:16px}
+.zh{margin:0 0 16px;color:var(--soft);font-weight:500}
+.opts.long{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.opts.long button{font-size:21px;min-height:58px}
+.opts.sent{grid-template-columns:minmax(0,1fr)}
+.opts.sent button{font-size:20px;line-height:1.3;text-align:left;min-height:56px;padding:10px 16px}
+.q:empty{display:none}
+.ask+.row{margin-bottom:10px}.ask+.row .q{margin:6px 0}
+summary::before{content:'▸';margin-right:8px;color:inherit}details[open]>summary::before{content:'▾'}
+section{scroll-margin-top:80px}
+.quiet{border-color:transparent;background:none;color:var(--soft);text-decoration:underline}
+.review small{display:block;color:var(--soft);font-size:15px}
+.more{margin-top:12px}.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+select{font:inherit;font-weight:700;min-height:44px;max-width:100%;border:3px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:6px 10px}
+.mem button.sm{font-size:clamp(14px,2.6vw,21px);overflow-wrap:anywhere;padding:6px}
+[hidden]{display:none!important}
+.race{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px}
+.stat{display:grid;gap:10px;align-content:start}
+.stat div{background:var(--tealBg);border-radius:16px;padding:10px 14px;font-weight:700}
+.stat b{display:block;font:800 36px/1 'Baloo 2',sans-serif;color:var(--teal)}
+.track{position:relative;height:90px;background:var(--tealBg);border-radius:18px;margin-bottom:16px;overflow:hidden}
+.track .cat{position:absolute;bottom:6px;left:0;width:84px;transition:left .4s}
+.track .fish{position:absolute;right:10px;bottom:22px;width:60px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mem button{min-height:92px;font:800 clamp(18px,3.4vw,26px)/1.1 'Baloo 2',sans-serif;border-radius:18px;background:var(--or);color:#2a1d12}
+.mem button.open{background:var(--panel);color:var(--ink)}
+.mem button.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mem button .tag{display:block;font:700 13px 'Noto Sans TC';margin-top:4px}
+.stage{border-radius:18px;padding:12px 16px;margin-bottom:14px;color:#2a1d12;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stage h3{margin:0;font-size:22px}
+.hud{display:flex;gap:14px;font-weight:800;font-size:18px}
+.path{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.stone{aspect-ratio:1;border-radius:50%;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 14px 'Baloo 2',sans-serif;background:var(--panel);position:relative}
+.stone.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.stone.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.stone.here{background:var(--yel);color:#2a1d12;transform:scale(1.15)}
+.stone.boss{border-style:dashed}
+.stone svg{width:120%;position:absolute;bottom:55%}
+.heart{color:var(--bad)}.heart.off{opacity:.25}
+@keyframes hop{50%{transform:translateY(-10px) scale(1.15)}}
+.stone.here svg{animation:hop .5s}
+.teacher{margin-top:24px}
+.teacher summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.teacher ol{columns:2;column-gap:32px}
+.teacher li{break-inside:avoid;margin-bottom:4px}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.hero{order:-1}.hero svg{max-height:200px}.race{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:repeat(3,minmax(0,1fr))}.teacher ol{columns:1}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.scene{background:#143b47;border:4px solid #2a1d12;border-radius:26px;overflow:hidden;color:#fff7ea}
+.scene svg{display:block;width:100%;max-height:none}.cap{padding:12px 16px 14px}
+.cap b{display:block;font-size:clamp(20px,3vw,26px);line-height:1.2}.cap span{font-size:15px}
+.cap input{width:100%;height:44px;accent-color:#ffd23f;display:block;margin:0}
+.r,.eyeO{opacity:0}.ring .r,.ring .eyeO,.awake .eyeO{opacity:1}.ring .z,.awake .z,.ring .eyeC,.awake .eyeC{opacity:0}
+@keyframes buzz{50%{transform:translateX(3px)}}.ring .ph1{animation:buzz .12s infinite}
+.pts{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}.pts li{background:#fff7ea;border:3px solid #2a1d12;border-radius:16px;padding:8px 14px}
+.pts b{font-size:22px;line-height:1.2;display:block}.pts span{font-size:15px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.lv{margin:0;display:flex;gap:14px;align-items:center;text-align:left;padding:12px;border-radius:18px;background:var(--c);color:#2a1d12;border-color:#2a1d12;font-size:16px}
+.lv:disabled{background:var(--tealBg);color:var(--soft);border-color:var(--soft);border-style:dashed;cursor:default}
+.lv .t{display:grid;gap:1px}.lv b{font-size:19px;line-height:1.25}.lv small{font-size:14px}.lv em{font-style:normal;font-weight:500;font-size:15px;overflow-wrap:anywhere}
+.num{flex:none;width:52px;height:52px;border-radius:50%;background:#fff7ea;color:#2a1d12;border:3px solid #2a1d12;display:grid;place-items:center;font:800 24px 'Baloo 2',sans-serif}
+.lv:disabled .num{background:none;color:var(--soft);border-color:var(--soft)}.num svg{width:38px}.lv:disabled .num svg{width:22px}
+.lead{font-size:18px;font-weight:700;margin:8px 0 14px}.lt{font-size:24px;line-height:1.2;margin:18px 0 6px}
+.formula{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:clamp(20px,4vw,28px)}
+.formula b{background:var(--teal);color:var(--panel);border-radius:12px;padding:4px 16px}.formula b:last-child{background:var(--yel);color:#2a1d12}.formula i{font-style:normal;font-weight:800}
+.tl{position:relative;background:var(--tealBg);border-radius:18px;padding:16px 14px 8px;margin:16px 0;font-weight:700}
+.lane{padding:0 14% 0 4%}.lane+.lane{margin-top:8px}.tl .long{display:block;background:var(--teal);color:var(--panel);border-radius:99px;padding:8px 18px;font-size:18px;line-height:1.3}.tl .two{background:var(--orD)}
+.pin{margin-left:57%;border-left:5px solid var(--bad);padding:26px 0 6px 10px;margin-top:-22px;color:var(--bad);font-size:17px;line-height:1.2}
+.axis{display:flex;justify-content:space-between;border-top:4px solid var(--ink);margin-top:8px;padding-top:4px;font-size:14px}
+.lc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:14px 0}.lc div{border:2px solid var(--line);border-radius:14px;padding:8px 14px}.lc span{display:block;font-size:15px;color:var(--soft)}.lc b{font-size:19px;line-height:1.3}
+.eg{list-style:none;padding:0;margin:0}.eg li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:2px dashed var(--soft)}.eg b{display:block;font-size:19px;line-height:1.3}.eg span{font-size:15px;color:var(--soft)}
+.say{display:inline-flex;align-items:center;gap:5px;flex:none}
+.tip{background:var(--yel);color:#2a1d12;border-radius:14px;padding:10px 14px;margin:16px 0}
+.les{margin-bottom:18px}.les summary{cursor:pointer;display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px;line-height:1.3}.les summary::before{display:none}
+.line{min-height:76px;border-bottom:4px solid var(--or);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:10px}.ph{font-size:16px;color:var(--soft)}
+.chip{font-size:20px;min-height:48px;padding:4px 14px}.chips .chip:disabled{opacity:.25}.line .chip:disabled{color:inherit}.good{border-color:var(--ok);color:var(--ok)}.badl{border-color:var(--bad);color:var(--bad)}
+.st{font-size:40px;line-height:1.2;color:var(--orD)}.path{margin-top:26px}#peek{margin-top:14px;border-top:3px dashed var(--soft)}
+button.on{color:var(--panel)}.opts button.right,.opts button.wrong,.stone.ok,.stone.no,.mem button.done{color:var(--panel)}
+.mem button{overflow-wrap:break-word;font-size:clamp(16px,3vw,24px);padding:6px;line-height:1.2}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}.chk input{width:24px;height:24px;accent-color:var(--teal)}
+#fs{border-color:var(--line)}#qCard{scroll-margin-top:84px}h1 span{white-space:nowrap}h1{font-size:clamp(32px,4.6vw,48px)}@media(max-width:600px){#tabs{gap:6px}#tabs button,#fs{padding:6px 11px}}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.scene{order:-1}.path{gap:3px}.stone{border-width:2px;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div><h1>When &amp; While <span>練習場</span></h1><p>電話響的時候，Tabi 正在做什麼？拉動時間看看，再跟著他學過去進行式，闖過八關！</p>
+<ul class="pts"><li><b class="en">was / were + V-ing</b><span>長動作：那時正在做的事</span></li><li><b class="en">when + 過去簡單式</b><span>短動作：突然發生的事</span></li><li><b class="en">while + 過去進行式</b><span>在長動作進行的期間</span></li></ul></div>
+<div class="scene"><svg id="scene" viewBox="0 0 480 270" role="img" aria-label="Tabi 在沙發上睡覺，旁邊桌上有一支電話">
+<rect width="480" height="270" fill="#1b4d5a"/><rect y="214" width="480" height="56" fill="#0f2f39"/>
+<rect x="34" y="24" width="122" height="100" rx="8" fill="#0b2440" stroke="#2a1d12" stroke-width="5"/><circle cx="118" cy="58" r="17" fill="#ffe9a8"/><circle cx="110" cy="53" r="15" fill="#0b2440"/><path d="M95 24V124M34 74H156" stroke="#2a1d12" stroke-width="4"/><circle cx="62" cy="50" r="2.500" fill="#fff"/><circle cx="76" cy="100" r="2" fill="#fff"/><circle cx="132" cy="100" r="2.500" fill="#fff"/>
+<rect x="204" y="28" width="118" height="50" rx="12" fill="#fff7ea" stroke="#2a1d12" stroke-width="5"/><text id="clock" x="263" y="65" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="34" fill="#2a1d12">8:10</text>
+<rect x="22" y="136" width="292" height="84" rx="26" fill="#c94f3d" stroke="#2a1d12" stroke-width="5"/><rect x="12" y="168" width="312" height="66" rx="22" fill="#e06a50" stroke="#2a1d12" stroke-width="5"/><path d="M168 172V230" stroke="#2a1d12" stroke-width="4"/><path d="M40 234v14M296 234v14" stroke="#2a1d12" stroke-width="9" stroke-linecap="round"/>
+<path d="M248 166q46 4 38-28q-3-12 9-15" fill="none" stroke="#2a1d12" stroke-width="17" stroke-linecap="round"/><path d="M248 166q46 4 38-28q-3-12 9-15" fill="none" stroke="#f7a440" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="190" cy="146" rx="78" ry="35" fill="#f7a440" stroke="#2a1d12" stroke-width="5"/><path d="M190 114q-7 11 2 22M216 118q-7 10 2 20M240 128q-6 8 1 15" stroke="#c4610a" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M70 124L74 80L100 104ZM116 102L140 78L146 122Z" fill="#f7a440" stroke="#2a1d12" stroke-width="5" stroke-linejoin="round"/><ellipse cx="108" cy="136" rx="45" ry="39" fill="#f7a440" stroke="#2a1d12" stroke-width="5"/><path d="M97 104q11 7 22 0" stroke="#c4610a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g class="eyeC" fill="none" stroke="#2a1d12" stroke-width="4" stroke-linecap="round"><path d="M80 134q8 7 16 0M120 134q8 7 16 0"/></g><g class="eyeO"><circle cx="88" cy="133" r="8" fill="#2a1d12"/><circle cx="128" cy="133" r="8" fill="#2a1d12"/><circle cx="91" cy="130" r="2.500" fill="#fff"/><circle cx="131" cy="130" r="2.500" fill="#fff"/></g>
+<path d="M104 146h8l-4 5z" fill="#e0607e"/><path d="M108 152q-5 6-11 3M108 152q5 6 11 3" fill="none" stroke="#2a1d12" stroke-width="3" stroke-linecap="round"/><ellipse cx="150" cy="172" rx="22" ry="11" fill="#fbd3a0" stroke="#2a1d12" stroke-width="4"/>
+<g class="z" fill="#ffd23f" font-family="Baloo 2,sans-serif" font-weight="800"><text x="152" y="98" font-size="22">z</text><text x="170" y="82" font-size="28">Z</text></g>
+<path d="M356 188H464M370 188V250M450 188V250" stroke="#2a1d12" stroke-width="10" stroke-linecap="round"/><g class="ph1"><path d="M376 184q2-34 34-34t34 34z" fill="#ffd23f" stroke="#2a1d12" stroke-width="5" stroke-linejoin="round"/><circle cx="410" cy="168" r="9" fill="#fff7ea" stroke="#2a1d12" stroke-width="4"/><path d="M364 146q0-18 46-18t46 18q0 8-10 8t-12-9q-24-6-48 0q-2 9-12 9t-10-8z" fill="#f2891d" stroke="#2a1d12" stroke-width="5" stroke-linejoin="round"/></g>
+<g class="r"><path d="M352 126l-14-12M376 108l-6-18M410 102V82M444 108l6-18M466 126l10-12" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><text x="410" y="66" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="32" fill="#ffd23f">RING!</text></g></svg><div class="cap"><label for="time"><span>拉動時間，看看 8:30 發生什麼事</span></label><input type="range" id="time" min="0" max="59" value="10"><b class="en" id="capE">Tabi was sleeping.</b><span id="capZ">Tabi 正在睡覺。</span></div></div>
+</div></header>
+<nav aria-label="練習區"><div class="wrap"><div id="tabs"><button data-t="quest" class="on">闖關</button><button data-t="learn">教學</button><button data-t="race">搶答</button><button data-t="mem">翻牌</button></div>
+<button id="fs" aria-label="全螢幕"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="fsT">全螢幕</span></button></div></nav>
+<main class="band"><div class="wrap">
+<section id="quest"><h2>Tabi 闖關地圖</h2><p class="sub">每關先看教學，再答 10 題。有 3 顆愛心，答對 8 題以上就過關，打開下一關。</p><div class="card" id="qCard"></div>
+<details class="teacher"><summary>教師專區：題庫、答案、開放全部關卡</summary><label class="chk"><input type="checkbox" id="all">在這台裝置開放全部關卡</label>
+<div class="row" style="margin:8px 0"><label for="bankSel">題庫：</label><select id="bankSel"></select><button id="copyBank">複製題庫與答案</button><span id="copyMsg"></span></div><ol id="bankList" class="en"></ol></details></section>
+<section id="learn" hidden><h2>教學</h2><p class="sub">八個重點，和八關一一對應。點標題打開。</p><div id="learnList"></div></section>
+<section id="race" hidden><h2>時光機搶答</h2><p class="sub">60 秒內答越多越好，幫 Tabi 走到魚乾那裡。</p><div class="race"><div class="card"><div class="track"><svg class="cat" id="rCat" viewBox="0 0 90 70"><ellipse cx="50" cy="48" rx="30" ry="18" fill="#f7a440" stroke="#2a1d12" stroke-width="3"/><circle cx="28" cy="34" r="20" fill="#f7a440" stroke="#2a1d12" stroke-width="3"/><path d="M12 24 L14 6 L26 16Z M32 16 L44 6 L44 26Z" fill="#f7a440" stroke="#2a1d12" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="34" r="3" fill="#2a1d12"/><circle cx="34" cy="34" r="3" fill="#2a1d12"/><path d="M78 44 q10 -8 6 -20" stroke="#2a1d12" stroke-width="6" fill="none" stroke-linecap="round"/></svg><svg class="fish" viewBox="0 0 60 30"><path d="M4 15 Q20 0 40 15 Q20 30 4 15Z M40 15 L56 4 L56 26Z" fill="#7fb6c9" stroke="#2a1d12" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="13" r="2.5" fill="#2a1d12"/></svg></div><div id="rBody"></div></div><div class="stat"><div>剩餘時間<b id="rTime">60</b></div><div>分數<b id="rScore">0</b></div><div>連續答對<b id="rStreak">0</b></div></div></div></section>
+<section id="mem" hidden><h2>翻牌配對</h2><div class="row" id="mDecks" style="margin:10px 0"></div><p class="sub" id="mHint"></p><div class="meta"><span id="mMoves"></span><span id="mLeft"></span><button id="mNew" class="go">重新洗牌</button></div><div class="mem" id="mGrid"></div><p class="fb ok" id="mFb"></p></section>
+</div></main>
+<footer>題目為自編練習句，適合國中學生。「聽」的發音由裝置提供，有些裝置沒有聲音。</footer>
+<script>
+{
+/* ========== 題庫 ==========
+ 選擇／填空題格式：[句子, 答案, 選項, 中文, 解說]
+ 句子裡用 ___ 代表空格；有兩個空格時，答案用 … 隔開。
+ 句子裡有 (動詞原形) 的題目，也會拿來當打字題。 */
+const PC=[
+["I ___ (read) a comic book at eight last night.","was reading",["was reading","were reading","am reading"],"昨晚八點我正在看漫畫。","at eight last night 是過去的某一刻，I 用 was + V-ing。"],
+["They ___ (play) basketball at four yesterday afternoon.","were playing",["was playing","were playing","are playing"],"昨天下午四點他們正在打籃球。","they 用 were，後面接 playing。"],
+["My sister ___ (take) a shower at that time.","was taking",["was taking","were taking","is taking"],"那時候我姊姊正在洗澡。","my sister 是一個人，用 was；take 去 e 加 ing。"],
+["We ___ (eat) dinner at seven last night.","were eating",["was eating","were eating","are eating"],"昨晚七點我們正在吃晚餐。","we 用 were + eating。"],
+["It ___ (rain) at noon yesterday.","was raining",["was raining","were raining","is raining"],"昨天中午正在下雨。","it 用 was + raining。"],
+["Tabi ___ (sleep) on my bed at ten last night.","was sleeping",["was sleeping","were sleeping","is sleeping"],"昨晚十點 Tabi 正在我床上睡覺。","Tabi 是一隻貓，用 was + sleeping。"],
+["Amy and I ___ (study) at this time yesterday.","were studying",["was studying","were studying","am studying"],"昨天這個時候，艾咪和我正在念書。","Amy and I 是兩個人，用 were。"],
+["You ___ (talk) on the phone at nine last night.","were talking",["was talking","were talking","are talking"],"昨晚九點你正在講電話。","you 用 were + talking。"],
+["The students ___ (clean) the classroom at that time.","were cleaning",["was cleaning","were cleaning","are cleaning"],"那時候學生們正在打掃教室。","students 是很多人，用 were。"],
+["My dad ___ (drive) home at six yesterday evening.","was driving",["was driving","were driving","is driving"],"昨天傍晚六點我爸爸正在開車回家。","my dad 用 was；drive 去 e 加 ing。"],
+["The children ___ (swim) in the pool at three yesterday.","were swimming",["was swimming","were swimming","are swimming"],"昨天三點孩子們正在泳池游泳。","children 是複數，用 were；swim 重複 m 加 ing。"],
+["Mr. Lin ___ (write) an email at that moment.","was writing",["was writing","were writing","is writing"],"那一刻林老師正在寫電子郵件。","Mr. Lin 是一個人，用 was；write 去 e 加 ing。"]
+];
+
+const ING=[ // [原形, V-ing, 選項, 解說]
+["play","playing",["playing","plaing","playying"],"直接加 ing。"],
+["study","studying",["studing","studying","studiing"],"y 不用變，直接加 ing。"],
+["read","reading",["reading","readding","reeding"],"ea 是兩個母音，直接加 ing。"],
+["listen","listening",["listenning","listening","listing"],"重音在前面，不用重複 n。"],
+["write","writing",["writeing","writting","writing"],"字尾 e 不發音，去 e 加 ing。"],
+["dance","dancing",["danceing","dancing","danccing"],"字尾 e 不發音，去 e 加 ing。"],
+["ride","riding",["riding","ridding","rideing"],"字尾 e 不發音，去 e 加 ing。"],
+["take","taking",["takeing","takking","taking"],"字尾 e 不發音，去 e 加 ing。"],
+["make","making",["making","makeing","makking"],"字尾 e 不發音，去 e 加 ing。"],
+["run","running",["runing","running","runeing"],"短母音 + 一個子音，重複 n 加 ing。"],
+["swim","swimming",["swiming","swimeing","swimming"],"短母音 + 一個子音，重複 m 加 ing。"],
+["sit","sitting",["sitting","siting","siteing"],"短母音 + 一個子音，重複 t 加 ing。"],
+["shop","shopping",["shoping","shopping","shopeing"],"短母音 + 一個子音，重複 p 加 ing。"],
+["cut","cutting",["cuting","cuteing","cutting"],"短母音 + 一個子音，重複 t 加 ing。"],
+["lie","lying",["lieing","lying","liing"],"字尾 ie 改成 y，再加 ing。"],
+["tie","tying",["tying","tieing","tiing"],"字尾 ie 改成 y，再加 ing。"]
+];
+
+const NQ=[
+["I ___ (not sleep) at eleven last night.","wasn't sleeping",["wasn't sleeping","weren't sleeping","didn't sleeping"],"昨晚十一點我沒有在睡覺。","否定在 was 後面加 not，I 用 wasn't。"],
+["They ___ (not listen) to the teacher at that time.","weren't listening",["wasn't listening","weren't listening","didn't listening"],"那時候他們沒有在聽老師說話。","they 用 weren't + V-ing，不用 didn't。"],
+["Kevin ___ (not do) his homework at nine last night.","wasn't doing",["wasn't doing","weren't doing","wasn't do"],"昨晚九點凱文沒有在寫功課。","一個人用 wasn't，後面一定要接 V-ing。"],
+["We ___ (not play) video games at that time.","weren't playing",["weren't playing","wasn't playing","weren't play"],"那時候我們沒有在打電動。","we 用 weren't，後面接 playing。"],
+["___ you ___ TV at eight last night?","Were…watching",["Were…watching","Was…watching","Did…watching"],"昨晚八點你正在看電視嗎？","問句把 were 搬到最前面，後面留 V-ing。"],
+["___ she ___ dinner at six yesterday?","Was…cooking",["Was…cooking","Were…cooking","Did…cooking"],"昨天六點她正在煮晚餐嗎？","she 用 Was 開頭，後面接 cooking。"],
+["___ the boys ___ soccer at that time?","Were…playing",["Was…playing","Were…playing","Were…play"],"那時候男孩們正在踢足球嗎？","boys 是很多人，用 Were，後面接 V-ing。"],
+["What ___ you ___ at ten last night?","were…doing",["were…doing","was…doing","did…doing"],"昨晚十點你正在做什麼？","問「正在做什麼」用 What were you doing？"],
+["What ___ Amy ___ at this time yesterday?","was…doing",["was…doing","were…doing","is…doing"],"昨天這個時候艾咪正在做什麼？","Amy 是一個人，用 was。"],
+["A: Were you studying at nine last night?　B: Yes, I ___.","was",["was","were","did"],"A：昨晚九點你在念書嗎？　B：是的。","回答的人是 I，所以用 was。"],
+["A: Was Tom sleeping at that time?　B: No, he ___.","wasn't",["wasn't","weren't","didn't"],"A：那時候湯姆在睡覺嗎？　B：不，他沒有。","用 Was 問，就用 was / wasn't 回答。"],
+["A: Were they singing?　B: No, they ___.","weren't",["weren't","wasn't","didn't"],"A：他們那時在唱歌嗎？　B：不，沒有。","用 Were 問，they 用 weren't 回答。"]
+];
+
+const WHEN=[
+["I ___ (take) a shower when the phone rang.","was taking",["was taking","were taking","took"],"電話響的時候，我正在洗澡。","洗澡是正在做的長動作，用 was + V-ing。"],
+["I was taking a shower when the phone ___ (ring).","rang",["rang","rings","is ringing"],"電話響的時候，我正在洗澡。","電話響是突然發生的短動作，用過去簡單式 rang。"],
+["We ___ (have) lunch when the lights went out.","were having",["were having","was having","had"],"燈熄掉的時候，我們正在吃午餐。","吃午餐是長動作，we 用 were having。"],
+["We were having lunch when the lights ___ (go) out.","went",["went","go","were going"],"燈熄掉的時候，我們正在吃午餐。","燈熄掉是一瞬間的事，用過去簡單式 went。"],
+["When Mom ___ (come) home, I was doing my homework.","came",["came","comes","was coming"],"媽媽回到家的時候，我正在寫功課。","回到家是短動作，when 後面用 came。"],
+["When Mom came home, I ___ (do) my homework.","was doing",["was doing","were doing","am doing"],"媽媽回到家的時候，我正在寫功課。","寫功課是正在做的長動作，用 was doing。"],
+["The students ___ (talk) when the teacher walked in.","were talking",["were talking","was talking","are talking"],"老師走進來的時候，學生們正在聊天。","聊天是長動作，students 用 were。"],
+["Leo ___ (ride) his bike when he saw the accident.","was riding",["was riding","were riding","is riding"],"里歐看到車禍的時候，他正在騎腳踏車。","騎車是長動作，看到是短動作。"],
+["It was raining when we ___ (leave) school.","left",["left","leave","were leaving"],"我們離開學校的時候，正在下雨。","離開是短動作，用過去簡單式 left。"],
+["What were you doing when I ___ (call) you?","called",["called","call","am calling"],"我打電話給你的時候，你正在做什麼？","打電話來是短動作，用 called。"],
+["When the clock ___ (hit) twelve, everyone was dancing.","hit",["hit","hits","is hitting"],"時鐘敲十二點的時候，大家正在跳舞。","hit 的過去式還是 hit。"],
+["When I saw the big dog, I ___ (run) away.","ran",["ran","was running","run"],"我一看到那隻大狗，就跑走了。","先看到、再跑走，是接著發生的兩個短動作，兩邊都用過去簡單式。"],
+["When the bell rang, the students ___ (stand) up.","stood",["stood","were standing","stand"],"鐘一響，學生就站起來了。","鐘先響，學生才站起來。前後發生的短動作都用過去簡單式。"]
+];
+
+const WHILE=[
+["While I ___ (walk) home, it started to rain.","was walking",["was walking","were walking","am walking"],"我走路回家的時候，開始下雨了。","while 後面接長動作，I 用 was walking。"],
+["While they ___ (watch) the movie, a baby cried.","were watching",["were watching","was watching","are watching"],"他們看電影的時候，有個寶寶哭了。","while 後面接長動作，they 用 were watching。"],
+["While Mom was cooking, Dad ___ (wash) the car.","was washing",["was washing","were washing","is washing"],"媽媽在煮飯的時候，爸爸正在洗車。","兩個長動作同時進行，兩邊都用過去進行式。"],
+["I ___ (listen) to music while I was cleaning my room.","was listening",["was listening","were listening","am listening"],"我一邊打掃房間，一邊聽音樂。","兩件事同時進行，兩邊都用過去進行式。"],
+["The phone rang while we ___ (eat) dinner.","were eating",["were eating","was eating","are eating"],"我們吃晚餐的時候，電話響了。","吃晚餐是長動作，we 用 were eating。"],
+["Ben hurt his leg while he ___ (play) soccer.","was playing",["was playing","were playing","is playing"],"班踢足球的時候，腳受傷了。","踢足球是長動作，受傷是短動作。"],
+["While the teacher ___ (talk), Tom fell asleep.","was talking",["was talking","were talking","is talking"],"老師在說話的時候，湯姆睡著了。","老師說話是長動作，睡著是一瞬間的事。"],
+["While the teacher was talking, Tom ___ (fall) asleep.","fell",["fell","falls","is falling"],"老師在說話的時候，湯姆睡著了。","睡著是短動作，用過去簡單式 fell。"],
+["While I was looking for my key, I ___ (find) this photo.","found",["found","find","am finding"],"我在找鑰匙的時候，找到了這張照片。","找到是短動作，用過去簡單式 found。"],
+["Someone ___ (take) my umbrella while I was shopping.","took",["took","takes","is taking"],"我在買東西的時候，有人拿走了我的雨傘。","拿走是短動作，用過去簡單式 took。"],
+["While the girls ___ (sing), the boys were dancing.","were singing",["were singing","was singing","are singing"],"女孩們唱歌的時候，男孩們正在跳舞。","兩個長動作同時進行，girls 用 were singing。"],
+["While Tabi was sleeping, the mouse ___ (eat) his fish.","ate",["ate","eats","is eating"],"Tabi 睡覺的時候，老鼠吃掉了他的魚。","吃掉（吃完了）是短動作，用過去簡單式 ate。"]
+];
+
+const WW=["when","while"],Wc=["When","While"];
+/* 出題原則：答案是 while 的題目，兩邊都是同時進行的長動作，避免和 when 有爭議 */
+const PICK=[
+["I was sleeping ___ the phone rang.","when",WW,"電話響的時候，我正在睡覺。","空格後面 rang 是短動作，用 when。"],
+["Mom was cooking ___ Dad was washing the car.","while",WW,"媽媽在煮飯，同時爸爸在洗車。","兩個長動作同時進行，用 while。"],
+["___ the teacher walked in, we were talking.","When",Wc,"老師走進來的時候，我們正在聊天。","walked in 是短動作，用 When。"],
+["___ I was doing my homework, my brother was playing games.","While",Wc,"我在寫功課的同時，弟弟在打電動。","兩邊都是 was + V-ing，同時進行，用 While。"],
+["We were playing outside ___ it started to rain.","when",WW,"開始下雨的時候，我們正在外面玩。","started 是短動作，用 when。"],
+["The girls were singing ___ the boys were dancing.","while",WW,"女孩們在唱歌，同時男孩們在跳舞。","兩個長動作同時進行，用 while。"],
+["___ the lights went out, she was taking a shower.","When",Wc,"燈熄掉的時候，她正在洗澡。","went out 是一瞬間的事，用 When。"],
+["___ Grandpa was reading, Grandma was watching TV.","While",Wc,"爺爺在看書，同時奶奶在看電視。","兩個長動作同時進行，用 While。"],
+["He was riding his bike ___ he saw an old friend.","when",WW,"他看到一位老朋友的時候，正在騎腳踏車。","saw 是短動作，用 when。"],
+["I was listening to music ___ I was cleaning my room.","while",WW,"我一邊打掃房間，一邊聽音樂。","兩件事同時進行，用 while。"],
+["What were you doing ___ the earthquake hit?","when",WW,"地震發生的時候，你正在做什麼？","hit（過去式）是短動作，用 when。"],
+["___ Amy was drawing, Ben was taking pictures.","While",Wc,"艾咪在畫畫，同時班在拍照。","兩個長動作同時進行，用 While。"],
+["___ I got home, my family was having dinner.","When",Wc,"我到家的時候，家人正在吃晚餐。","got home 是短動作，用 When。"],
+["Some students were reading ___ others were writing.","while",WW,"有些學生在閱讀，同時其他學生在寫字。","兩個長動作同時進行，用 while。"]
+];
+
+const ORDER=[ // [字卡（用 | 隔開，照正確順序）, 中文, 解說]
+["I|was|sleeping|when|the phone|rang.","電話響的時候，我正在睡覺。","長動作（was sleeping）+ when + 短動作（rang）。"],
+["What|were|you|doing|when|I|called?","我打電話的時候，你正在做什麼？","What + were + 主詞 + doing，再接 when + 短動作。"],
+["While|I|was|reading,|Mom|was|cooking.","我在看書的時候，媽媽正在煮飯。","While 放句首時，兩句中間要有逗號。"],
+["When|the teacher|came in,|we|were|talking.","老師進來的時候，我們正在聊天。","When 放句首時，兩句中間要有逗號。"],
+["They|were|playing|soccer|when|it|started|to rain.","開始下雨的時候，他們正在踢足球。","when 放中間時，前面不用加逗號。"],
+["Ben|fell|while|he|was|running.","班跑步的時候跌倒了。","短動作（fell）+ while + 長動作（was running）。"],
+["While|we|were|eating,|the lights|went|out.","我們吃東西的時候，燈熄了。","While + 長動作，後面接短動作 went out。"],
+["Tabi|was|lying|on the sofa|when|I|got|home.","我到家的時候，Tabi 正躺在沙發上。","lie 改成 lying，前面要有 was。"],
+["She|was|singing|while|he|was|dancing.","她在唱歌，同時他在跳舞。","兩個長動作同時進行，中間用 while。"],
+["Were|you|sleeping|when|the earthquake|hit?","地震發生的時候，你正在睡覺嗎？","問句把 Were 放最前面。"],
+["When|Dad|got up,|it|was|raining.","爸爸起床的時候，正在下雨。","起床是短動作，下雨是長動作。"],
+["We|weren't|listening|when|he|asked|the question.","他問問題的時候，我們沒有在聽。","we 用 weren't + V-ing。"]
+];
+
+const MIX=[ // [正確句, 錯誤句, 錯誤句, 解說]
+["I was sleeping when the phone rang.","I sleeping when the phone rang.","I was sleep when the phone rang.","過去進行式要有 was，也要有 V-ing，兩個都不能少。"],
+["They were running when it started to rain.","They was running when it started to rain.","They were runing when it started to rain.","they 用 were；run 要重複 n，寫成 running。"],
+["While we were eating, Dad came home.","While we was eating, Dad came home.","While we were eating, Dad comes home.","we 用 were；過去的事，短動作用 came。"],
+["What were you doing at eight last night?","What did you doing at eight last night?","What you were doing at eight last night?","問句的 were 要放在主詞 you 前面。"],
+["She wasn't watching TV at that time.","She didn't watching TV at that time.","She wasn't watch TV at that time.","否定用 wasn't + V-ing，不用 didn't。"],
+["When I got home, Mom was cooking.","When I get home, Mom was cooking.","When I got home, Mom were cooking.","過去的事用 got；Mom 是一個人，用 was。"],
+["He was writing a letter when I saw him.","He was writeing a letter when I saw him.","He was writing a letter when I see him.","write 去 e 加 ing；see 的過去式是 saw。"],
+["While Amy was singing, Ben was dancing.","While Amy was singing, Ben is dancing.","While Amy singing, Ben was dancing.","同時進行的兩件事，兩邊都要有 was + V-ing。"],
+["Were the boys playing soccer at four?","Did the boys playing soccer at four?","Was the boys playing soccer at four?","boys 是很多人，用 Were 開頭。"],
+["I knew the answer when she asked me.","I was knowing the answer when she asked me.","I know the answer when she asked me.","know（知道）不是動作，不用進行式，直接用過去式 knew。"],
+["The cat was lying on the bed when I came in.","The cat was lieing on the bed when I came in.","The cat were lying on the bed when I came in.","lie 改成 lying；the cat 是一隻，用 was。"],
+["Kevin broke his arm while he was skating.","Kevin broke his arm while he is skating.","Kevin breaks his arm while he was skating.","兩邊都是過去的事：broke 和 was skating。"]
+];
+
+/* ========== 教學內容（和關卡一一對應） ========== */
+const LEVELS=[
+{id:"pc",place:"客廳",col:"#ffd98a",name:"過去進行式 was / were + V-ing",short:"過去某一刻，正在做什麼",
+ rule:["was / were","V-ing"],zh:"說「過去的某一刻，正在做某件事」，就用過去進行式。",
+ tl:{long:"I was reading",point:"8:00 last night"},
+ cards:[["I, he, she, it, 一個人","was + V-ing"],["you, we, they, 兩個以上","were + V-ing"]],
+ eg:[["I was reading at eight last night.","昨晚八點我正在看書。"],["They were playing basketball at that time.","那時候他們正在打籃球。"]],
+ tip:"看到 at eight last night、at that time、at this time yesterday 這種「過去的某一刻」，就想到過去進行式。know、like、want 這類不是動作的字，不用進行式。"},
+{id:"ing",place:"廚房",col:"#ffc3a0",name:"動詞怎麼加 ing",short:"write → writing，run → running",
+ rule:["動詞","ing"],zh:"was / were 後面的動詞要加 ing，有四種寫法。",
+ cards:[["大部分直接加 ing","play → playing"],["字尾 e 不發音，去 e","write → writing"],["短母音 + 一個子音，重複字尾","run → running"],["字尾 ie，改成 y","lie → lying"]],
+ eg:[["He was writing a letter.","他正在寫信。"],["The children were swimming.","孩子們正在游泳。"]],
+ tip:"study 的 y 不用變，直接加 ing：studying。listen 的重音在前面，不用重複 n：listening。"},
+{id:"nq",place:"陽台",col:"#b9e3ef",name:"否定句和問句",short:"wasn't、weren't、Were you...?",
+ rule:["Were you","V-ing ?"],zh:"否定在 was / were 後面加 not；問句把 was / were 搬到主詞前面。",
+ cards:[["否定","I wasn't sleeping."],["問句","Were you sleeping?"],["回答","Yes, I was. / No, I wasn't."],["問正在做什麼","What were you doing?"]],
+ eg:[["We weren't playing video games.","我們沒有在打電動。"],["What was Amy doing at nine last night?","昨晚九點艾咪正在做什麼？"]],
+ tip:"已經有 was / were 了，就不要再用 did 或 didn't。"},
+{id:"when",place:"走廊",col:"#d6cdf5",name:"when：短動作突然發生",short:"I was sleeping when the phone rang.",
+ rule:["when","過去簡單式"],zh:"一個長動作正在進行，突然發生一個短動作。when 後面接短動作，用過去簡單式。",
+ tl:{long:"I was sleeping",point:"the phone rang"},
+ cards:[["長動作（正在做）","was / were + V-ing"],["短動作（突然發生）","過去簡單式 rang, came, saw"]],
+ eg:[["I was sleeping when the phone rang.","電話響的時候，我正在睡覺。"],["When the phone rang, I was sleeping.","意思相同，When 放句首要加逗號。"]],
+ tip:"如果兩件事是一件接一件，兩邊都用過去簡單式：When I saw the dog, I ran away.（我一看到狗就跑走了。）"},
+{id:"while",place:"公園",col:"#c6ec9e",name:"while：長動作進行中",short:"While I was walking home, it started to rain.",
+ rule:["while","過去進行式"],zh:"while 是「在……的期間」，後面接長動作，用過去進行式。",
+ tl:{long:"Mom was cooking",long2:"Dad was washing the car"},
+ cards:[["長動作 + 短動作","While I was walking, it rained."],["兩個長動作同時進行","While Mom was cooking, Dad was washing the car."]],
+ eg:[["The phone rang while we were eating dinner.","我們吃晚餐的時候，電話響了。"],["While Mom was cooking, Dad was washing the car.","媽媽在煮飯的時候，爸爸正在洗車。"]],
+ tip:"while 放句首時，兩句中間要加逗號；放中間時不用加。"},
+{id:"pick",place:"十字路口",col:"#ffb7b2",name:"when 還是 while？",short:"看空格後面是長動作還是短動作",
+ rule:["when 短","while 長"],zh:"看連接詞「後面」那個動詞，就知道要選哪一個。",
+ cards:[["後面是 rang, came, saw","選 when"],["兩邊都是 was / were + V-ing","選 while"]],
+ eg:[["I was sleeping when the phone rang.","rang 是短動作，用 when。"],["I was reading while he was drawing.","兩個長動作同時進行，用 while。"]],
+ tip:"when 後面其實也可以接過去進行式（When I was sleeping, the phone rang. 也對），但 while 後面不能接一瞬間的短動作（不說 while the phone rang）。"},
+{id:"order",place:"圖書館",col:"#f3d9b1",name:"句子重組",short:"點字卡，排出完整句子",
+ rule:["長動作","when + 短動作"],zh:"先找出誰在做長動作，再把 when / while 和後面的主詞、動詞放在一起。",
+ cards:[["連接詞在中間，不加逗號","I was reading when Mom came in."],["連接詞在句首，中間加逗號","When Mom came in, I was reading."]],
+ eg:[["While we were eating, the lights went out.","我們吃東西的時候，燈熄了。"],["What were you doing when I called?","我打電話的時候，你正在做什麼？"]],
+ tip:"第一張字卡的開頭是大寫，最後一張有句號或問號，先把頭尾找出來。"},
+{id:"boss",place:"魔王城堡",col:"#f7a08c",name:"魔王總複習",short:"找出正確句子，再打字施咒",
+ rule:["過去進行式","when / while"],zh:"前五題從三句中找出正確的，後五題自己打出動詞。打字前先檢查這三件事。",
+ cards:[["主詞","was 還是 were？"],["長或短","V-ing 還是過去式？"],["拼字","去 e、重複字尾、ie 改 y"]],
+ eg:[["They were running when it started to rain.","開始下雨的時候，他們正在跑步。"],["Kevin broke his arm while he was skating.","凱文溜冰的時候摔斷了手臂。"]],
+ tip:"was / were 和 V-ing 兩個都要有，少一個就不是過去進行式。"}
+];
+
+const DECKS={
+ing:{name:"原形 ↔ V-ing",hint:"把動詞原形和正確的 V-ing 配成一對。",pairs:ING.map(x=>[x[0],x[1]])},
+zh:{name:"英文 ↔ 中文",hint:"注意「正在」：有「正在」的是 was / were + V-ing。",pairs:[
+["the phone rang","電話響了"],["I was sleeping","我正在睡覺"],["I slept","我睡了"],["it was raining","正在下雨"],["it started to rain","開始下雨"],["we were eating","我們正在吃"],["we ate","我們吃了"],["she was singing","她正在唱歌"],["the lights went out","燈熄了"],["he came home","他回到家"],["they were talking","他們正在聊天"],["he fell asleep","他睡著了"]]}
+};
+
+/* ---------- 題庫整理 ---------- */
+const fill=a=>a.map(([s,a,o,zh,ex])=>({k:"fill",s,a,o,zh,ex}));
+const BANKS={
+ pc:fill(PC),ing:ING.map(([w,a,o,ex])=>({k:"ing",s:w+" → ___",w,a,o,ex})),nq:fill(NQ),when:fill(WHEN),while:fill(WHILE),pick:fill(PICK),
+ order:ORDER.map(([c,zh,ex])=>({k:"order",s:"",p:c.split("|"),a:c.replaceAll("|"," "),zh,ex})),
+ boss:MIX.map(([a,b,c,ex])=>({k:"mix",s:"",a,o:[a,b,c],ex}))};
+const ASK={fill:"選出正確的答案。",ing:"這個動詞加 ing 要怎麼寫？",order:"照中文的意思，點字卡排出句子。",mix:"哪一句是對的？"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const take=(b,n)=>shuf(b).slice(0,n);
+const typable=q=>q.k==="ing"||q.s.includes("(");
+const split=a=>a.split("…"),nice=a=>a.replace("…"," ... ");
+const fullText=q=>{if(q.k==="mix"||q.k==="order")return q.a;if(q.k==="ing")return q.w+", "+q.a;const p=split(q.a);let i=0;return q.s.replace(/ \([a-z ]+\)/,"").replace(/___/g,()=>p[i++])};
+const fmt=(q,done)=>{
+ if(q.k==="mix"||q.k==="order")return done?esc(q.a):"";
+ const p=split(q.a);let i=0,h=esc(done?q.s.replace(/ \([a-z ]+\)/,""):q.s);
+ return h.replace(/\b(at (?:[a-z]+ )?(?:last night|yesterday(?: \w+)?|that time|that moment)|at (?:noon|this time) yesterday)/,'<span class="clue">$1</span>')
+  .replace(/___/g,()=>`<span class="blank">${done?esc(p[i++]):"&nbsp;"}</span>`)};
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t.replace(/\b[AB]: /g,""));u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say)});
+const SPK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5q3 3.500 0 7" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="聽英文">${SPK}聽</button>`;
+
+/* ---------- 進度（存在這台裝置） ---------- */
+let P={stars:{},race:0,all:false};
+try{P={...P,...JSON.parse(localStorage.getItem("whenWhile1")||"{}")}}catch(e){}
+const save=()=>{try{localStorage.setItem("whenWhile1",JSON.stringify(P))}catch(e){}};
+const open=i=>i===0||P.all||P.stars[LEVELS[i-1].id]>0;
+
+/* ---------- 時間軸圖 ---------- */
+const tline=t=>!t?"":`<div class="tl" role="img" aria-label="時間軸：${esc(t.long)}，${esc(t.point||t.long2)}">
+ <div class="lane"><span class="long en">${esc(t.long)}</span></div>
+ ${t.long2?`<div class="lane"><span class="long two en">${esc(t.long2)}</span></div>`:`<div class="pin en"><span>${esc(t.point)}</span></div>`}
+ <div class="axis"><span>過去</span><span>現在</span></div></div>`;
+const lessonHTML=L=>`<p class="lead">${L.zh}</p>
+ <div class="formula en"><b>${esc(L.rule[0])}</b><i>+</i><b>${esc(L.rule[1])}</b></div>${tline(L.tl)}
+ <div class="lc">${L.cards.map(c=>`<div><span>${esc(c[0])}</span><b class="en">${esc(c[1])}</b></div>`).join("")}</div>
+ <ul class="eg">${L.eg.map(e=>`<li><div><b class="en">${esc(e[0])}</b><span>${esc(e[1])}</span></div>${sayBtn(e[0])}</li>`).join("")}</ul>
+ <p class="tip"><b>小提醒：</b>${esc(L.tip)}</p>`;
+
+/* ---------- 分頁 ---------- */
+const TABS=["quest","learn","race","mem"],tabs=[...document.querySelectorAll("#tabs button")];
+const show=t=>{tabs.forEach(b=>b.classList.toggle("on",b.dataset.t===t));TABS.forEach(id=>$(id).hidden=id!==t);if(t!=="race")raceIntro()};
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+$("learnList").innerHTML=LEVELS.map((L,i)=>`<details class="card les" ${i?"":"open"}><summary><span class="num" style="background:${L.col}">${i+1}</span>${esc(L.name)}</summary>${lessonHTML(L)}<button class="go" data-lv="${i}">去闖第 ${i+1} 關</button></details>`).join("");
+$("learnList").querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{show("quest");const i=+b.dataset.lv;if(open(i))intro(i);else{menu();note(`先通過第 ${i} 關，才能進第 ${i+1} 關。`)}$("quest").scrollIntoView()});
+
+/* ---------- 闖關 ---------- */
+const MINI='<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M6 14 L8 2 L16 9Z M24 9 L32 2 L34 14Z" fill="#f7a440" stroke="#2a1d12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="20" r="13" fill="#f7a440" stroke="#2a1d12" stroke-width="2.5"/><circle cx="15" cy="19" r="2.2" fill="#2a1d12"/><circle cx="25" cy="19" r="2.2" fill="#2a1d12"/><path d="M18 24 q2 2 4 0" stroke="#2a1d12" stroke-width="2" fill="none"/></svg>';
+const LOCK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="11" width="16" height="10" rx="3" fill="currentColor"/></svg>';
+const HEARTS=3;
+let S=null; // 目前這一局：{lv,Q,i,ok,hearts,marks,wrong}
+const note=t=>{$("note").textContent=t};
+const starTxt=n=>"★".repeat(n)+"☆".repeat(3-n);
+const menu=()=>{S=null;const cur=LEVELS.findIndex((L,i)=>open(i)&&!P.stars[L.id]);
+ $("qCard").innerHTML=`<div class="map">${LEVELS.map((L,i)=>{const o=open(i),s=P.stars[L.id]||0;
+  return `<button class="lv" data-i="${i}" ${o?"":"disabled"} style="--c:${L.col}"><span class="num">${o?i===cur?MINI:i+1:LOCK}</span><span class="t"><small>第 ${i+1} 關・${L.place}</small><b>${esc(L.name)}</b><em>${o?s?starTxt(s):esc(L.short):"通過上一關就會打開"}</em></span></button>`}).join("")}</div><p class="fb" id="note" aria-live="polite"></p>`;
+ $("qCard").querySelectorAll(".lv").forEach(b=>b.onclick=()=>intro(+b.dataset.i));
+ if(LEVELS.every(L=>P.stars[L.id]))note("全部通關！Tabi 封你為時光大師。再玩一次，拿滿三顆星吧！")};
+const intro=i=>{S=null;const L=LEVELS[i];
+ $("qCard").innerHTML=`<div class="stage" style="background:${L.col}"><h3>第 ${i+1} 關・${L.place}</h3><b>先學再闖關</b></div><h3 class="lt">${esc(L.name)}</h3>${lessonHTML(L)}<div class="row"><button class="go" id="start">我學會了，開始闖關</button><button class="quiet" id="back">回地圖</button></div>`;
+ $("start").onclick=()=>start(i);$("back").onclick=menu;$("qCard").scrollIntoView()};
+const make=id=>{const b=BANKS[id],ty=q=>({...q,type:1});
+ if(id==="order")return take(b,10);
+ if(id==="boss")return [...take(b,5),...take([...BANKS.pc,...BANKS.when,...BANKS.while].filter(typable),5).map(ty)];
+ if(id==="pick")return take(b,10);
+ const n=id==="ing"?5:3,p=take(b,10),t=p.filter(typable).slice(0,n);
+ return [...p.filter(q=>!t.includes(q)),...t.map(ty)]};
+const start=i=>{S={lv:i,Q:make(LEVELS[i].id).map(q=>q.o?{...q,o:shuf(q.o)}:{...q,mix:mixed(q.p)}),i:0,ok:0,hearts:HEARTS,marks:[],wrong:[]};draw();$("qCard").scrollIntoView()};
+const mixed=p=>{let r;do r=shuf(p);while(r.join()===p.join());return r};
+const optsHTML=q=>{const long=q.o.some(o=>o.length>9);return `<div class="opts ${q.k==="mix"?"sent":long?"long":""}">${q.o.map(o=>`<button class="en" data-o="${esc(o)}">${esc(nice(o))}</button>`).join("")}</div>`};
+const path=()=>`<div class="path" aria-label="進度">${S.Q.map((q,i)=>`<div class="stone ${S.marks[i]||""} ${i===S.i?"here":""}">${i===S.i?MINI:""}${i+1}</div>`).join("")}</div>`;
+const draw=()=>{
+ if(S.hearts<=0||S.i>=S.Q.length)return finish();
+ const q=S.Q[S.i],L=LEVELS[S.lv];let done=false;
+ $("qCard").innerHTML=`<div class="stage" style="background:${L.col}"><h3>第 ${S.lv+1} 關・${L.place}</h3><div class="hud"><span role="img" aria-label="愛心 ${S.hearts} 顆">${[0,1,2].map(i=>`<span class="heart ${i<S.hearts?"":"off"}">♥</span>`).join("")}</span><span>魚乾 ${S.ok}</span></div></div>${path()}
+ <div class="ask">${q.type?"打字題：把動詞改成正確的形式。":ASK[q.k]}</div>
+ ${q.k==="order"?`<div class="q en line" id="line"></div>`:`<div class="q en" id="qText">${fmt(q)}</div>`}
+ ${q.zh?`<div class="zh">${esc(q.zh)}</div>`:""}
+ ${q.k==="order"?`<div class="chips" id="chips"></div><div class="row"><button class="go" id="send" disabled>排好了</button></div>`:q.type?`<form class="row" id="form"><label for="ans">答案：</label><input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="go">送出</button></form>`:optsHTML(q)}
+ <p class="fb" id="fb" aria-live="polite"></p><div class="row"><span id="next" class="row"></span><button class="quiet" id="see">看教學</button><button class="quiet" id="quit">回地圖</button></div><div id="peek" hidden>${lessonHTML(L)}</div>`;
+ $("quit").onclick=menu;$("see").onclick=()=>{const h=$("peek").hidden;$("peek").hidden=!h;$("see").textContent=h?"收起教學":"看教學"};
+ const check=(v,btn)=>{if(done)return;done=true;const ok=norm(v)===norm(q.a),fb=$("fb");
+  if(ok)S.ok++;else{S.hearts--;S.wrong.push({q,you:v})}S.marks[S.i]=ok?"ok":"no";
+  if($("qText"))$("qText").innerHTML=q.k==="mix"?"":fmt(q,1);
+  if($("line")){$("line").classList.add(ok?"good":"badl");$("qCard").querySelectorAll("#line button,#chips button,#send").forEach(b=>b.disabled=true)}
+  if($("form"))$("form").querySelectorAll("input,button").forEach(b=>b.disabled=true);
+  $("qCard").querySelectorAll(".opts button").forEach(b=>{b.disabled=true;if(b.dataset.o===q.a)b.classList.add("right");else if(b===btn)b.classList.add("wrong")});
+  fb.className="fb "+(ok?"ok":"bad");
+  fb.textContent=(ok?"答對了！Tabi 拿到一條魚乾。":`少一顆愛心！${q.k==="mix"?"正確的是綠色那一句。":"正確答案："+nice(q.a)+(q.k==="order"?" ":"。")}`)+q.ex;
+  $("next").innerHTML=`<button class="go" id="nx">${S.hearts<=0||S.i===S.Q.length-1?"看結果":"下一題"}</button>${sayBtn(fullText(q))}`;
+  $("nx").onclick=()=>{S.i++;draw()};$("nx").focus({preventScroll:true})};
+ $("qCard").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>check(b.dataset.o,b));
+ if(q.type){$("form").onsubmit=e=>{e.preventDefault();const v=$("ans").value.trim();if(v)check(v)};if(matchMedia("(hover:hover)").matches)$("ans").focus({preventScroll:true})}
+ if(q.k==="order"){let used=[];const re=()=>{
+   $("line").innerHTML=used.map(i=>`<button class="chip en" data-u="${i}">${esc(q.mix[i])}</button>`).join("")||'<span class="ph">點下面的字卡，排在這裡</span>';
+   $("chips").innerHTML=q.mix.map((w,i)=>`<button class="chip en" data-c="${i}" ${used.includes(i)?"disabled":""}>${esc(w)}</button>`).join("");
+   $("send").disabled=used.length<q.mix.length;
+   $("line").querySelectorAll("button").forEach(b=>b.onclick=()=>{used=used.filter(x=>x!==+b.dataset.u);re()});
+   $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{used.push(+b.dataset.c);re()})};
+  re();$("send").onclick=()=>check(used.map(i=>q.mix[i]).join(" "))}};
+const norm=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/n't\b/g," not").replace(/\s+/g," ").trim();
+const finish=()=>{const {lv,ok,wrong}=S,n=S.Q.length,win=S.hearts>0,L=LEVELS[lv],st=win?ok===n?3:ok===n-1?2:1:0;
+ if(st>(P.stars[L.id]||0)){P.stars[L.id]=st;save()}
+ const last=lv===LEVELS.length-1;
+ $("qCard").innerHTML=`<div class="result"><p class="sub">第 ${lv+1} 關・${esc(L.name)}</p><div class="big">${win?"過關！":"再試一次"}</div><div class="st" role="img" aria-label="${st} 顆星">${starTxt(st)}</div><p><b>${win?`答對 ${ok} / ${n} 題，收集 ${ok} 條魚乾。${last?"魔王被打敗了，Tabi 封你為時光大師！":"下一關打開了！"}`:"三顆愛心用完了。看看下面的解說，再挑戰一次！"}</b></p>
+ <div class="row" style="justify-content:center">${win&&!last?'<button class="go" id="nl">前往下一關</button>':""}<button id="again" class="${win?"":"go"}">重玩這關（題目會換）</button><button id="les">看教學</button><button id="mp" class="quiet">回地圖</button></div>
+ ${wrong.length?`<h3 class="lt">複習錯的題目</h3><ol class="review">${wrong.map(w=>`<li><span class="en">${fmt(w.q,1)}</span><small>你的答案：${esc(nice(w.you))}。${esc(w.q.ex)}</small></li>`).join("")}</ol>`:""}</div>`;
+ if($("nl"))$("nl").onclick=()=>intro(lv+1);$("again").onclick=()=>start(lv);$("les").onclick=()=>intro(lv);$("mp").onclick=menu;S=null};
+document.addEventListener("keydown",e=>{if($("quest").hidden||e.target.tagName==="INPUT"||!/^[1-3]$/.test(e.key))return;const b=$("qCard").querySelectorAll(".opts button")[e.key-1];if(b&&!b.disabled)b.click()});
+
+/* ---------- 搶答 ---------- */
+let rT=null,rEnd=0,rs=0,rk=0,pool=[];
+const raceIntro=()=>{clearInterval(rT);rT=null;$("rTime").textContent=60;$("rScore").textContent=0;$("rStreak").textContent=0;$("rCat").style.left="0%";
+ $("rBody").innerHTML=`<p>題目混合過去進行式、when 和 while。連續答對三題以上，每題多一分。</p><p><b>最佳紀錄：${P.race} 分</b></p><button class="go" id="rGo">開始 60 秒</button>`;$("rGo").onclick=raceGo};
+const raceGo=()=>{rs=0;rk=0;pool=[];rEnd=Date.now()+60000;raceQ();
+ rT=setInterval(()=>{const l=Math.max(0,Math.ceil((rEnd-Date.now())/1000));$("rTime").textContent=l;if(!l){clearInterval(rT);rT=null;const nw=rs>P.race;if(nw){P.race=rs;save()}
+  $("rBody").innerHTML=`<div class="result"><div class="big">${rs} 分</div><p><b>${nw?"新紀錄！":`最佳紀錄 ${P.race} 分`}</b></p><button class="go" id="rGo">再玩一次</button></div>`;$("rGo").onclick=raceGo}},200)};
+const raceQ=()=>{if(!pool.length)pool=shuf([...BANKS.pc,...BANKS.nq,...BANKS.when,...BANKS.while,...BANKS.pick,...BANKS.pick]);const q=pool.pop();q.o=shuf(q.o);
+ $("rBody").innerHTML=`<div class="q en">${fmt(q)}</div><div class="zh">${esc(q.zh)}</div>${optsHTML(q)}`;let d=0;
+ $("rBody").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(d||!rT)return;d=1;const ok=b.dataset.o===q.a;if(ok){rk++;rs+=rk>=3?2:1}else rk=0;
+  $("rBody").querySelectorAll(".opts button").forEach(x=>{if(x.dataset.o===q.a)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+  $("rScore").textContent=rs;$("rStreak").textContent=rk;$("rCat").style.left=Math.min(74,rs*2)+"%";setTimeout(()=>{if(rT)raceQ()},ok?350:1300)})};
+
+/* ---------- 翻牌 ---------- */
+let dk="ing",up=[],mv=0,left=6,mt=null;
+const mem=()=>{clearTimeout(mt);up=[];mv=0;left=6;const D=DECKS[dk];
+ $("mDecks").innerHTML=Object.entries(DECKS).map(([k,d])=>`<button data-d="${k}" class="${k===dk?"on":""}">${d.name}</button>`).join("");
+ $("mDecks").querySelectorAll("button").forEach(b=>b.onclick=()=>{dk=b.dataset.d;mem()});
+ $("mHint").textContent=D.hint;$("mFb").textContent="";stat();
+ const cs=shuf(take(D.pairs,6).flatMap((p,i)=>[[p[0],i],[p[1],i]]));
+ $("mGrid").innerHTML=cs.map((c,i)=>`<button data-i="${i}" aria-label="第 ${i+1} 張牌">?</button>`).join("");
+ $("mGrid").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{if(b.className||up.length>1)return;b.className="open";b.textContent=cs[i][0];b.ariaLabel=cs[i][0];up.push([b,cs[i][1]]);if(up.length<2)return;mv++;
+  const [x,y]=up;if(x[1]===y[1]){x[0].className=y[0].className="done";up=[];left--;if(!left)$("mFb").textContent=`全部配對成功！一共翻了 ${mv} 次。`}
+  else mt=setTimeout(()=>{for(const [c] of up){c.className="";c.textContent="?";c.ariaLabel="蓋著的牌"}up=[]},1000);stat()})};
+const stat=()=>{$("mMoves").textContent=`翻牌次數：${mv}`;$("mLeft").textContent=`剩下 ${left} 對`};
+$("mNew").onclick=mem;
+
+/* ---------- 教師專區 ---------- */
+$("bankSel").innerHTML=LEVELS.map((L,i)=>`<option value="${L.id}">第 ${i+1} 關 ${esc(L.name)}（${BANKS[L.id].length} 題）</option>`).join("");
+const paper=id=>BANKS[id].map((q,i)=>{if(q.k==="order")return{t:"重組："+[...q.p].sort((a,b)=>a.toLowerCase()<b.toLowerCase()?-1:1).join(" / "),zh:q.zh,ans:q.a};
+ const s=[...q.o].sort(),r=i%s.length,o=[...s.slice(r),...s.slice(0,r)];return{t:q.k==="mix"?"選出正確的句子：":q.s,zh:q.zh||"",o:o.map(nice),ans:"ABC"[o.indexOf(q.a)]+"（"+nice(q.a)+"）"}});
+const bank=()=>{$("copyMsg").textContent="";$("bankList").innerHTML=paper($("bankSel").value).map(p=>`<li>${esc(p.t)}${p.o?`<br><small>${p.o.map((x,j)=>`(${"ABC"[j]}) ${esc(x)}`).join("　")}</small>`:""}<br><b>${esc(p.ans)}</b></li>`).join("")};
+$("bankSel").onchange=bank;bank();
+$("copyBank").onclick=async()=>{const A=paper($("bankSel").value),t="When & While 練習題\n\n"+A.map((p,i)=>`${i+1}. ${p.t} ${p.zh}${p.o?"\n   "+p.o.map((x,j)=>`(${"ABC"[j]}) ${x}`).join("  "):""}`).join("\n")+"\n\n答案：\n"+A.map((p,i)=>`${i+1}. ${p.ans}`).join("\n");
+ try{await navigator.clipboard.writeText(t);$("copyMsg").textContent="已複製，可以貼到 Word 或 Google 文件。"}catch(e){$("copyMsg").textContent="這個瀏覽器不能自動複製，請直接選取下面的題目。"}};
+$("all").checked=P.all;$("all").onchange=()=>{P.all=$("all").checked;save();if(!S)menu()};
+$("fs").onclick=()=>{const d=document;try{const r=d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen();r&&r.catch(()=>{})}catch(e){}};
+
+/* ---------- 開場：拉動時間 ---------- */
+const slide=()=>{const m=+$("time").value,ring=m>=29&&m<=33;
+ $("clock").textContent="8:"+String(m).padStart(2,"0");$("scene").setAttribute("class",ring?"ring":m>33?"awake":"");
+ const [en,zh]=ring?["Tabi was sleeping when the phone rang.","電話響的時候，Tabi 正在睡覺。"]:m<29?["Tabi was sleeping.","Tabi 正在睡覺。這是長動作，用 was + V-ing。"]:["The phone rang, and Tabi woke up.","電話響了，Tabi 醒了。都是短動作，用過去簡單式。"];
+ $("capE").textContent=en;$("capZ").textContent=zh};
+$("time").oninput=slide;slide();
+
+/* ---------- 開始（頁面更新時保留進行中的關卡） ---------- */
+const boot=d=>{raceIntro();mem();if(d&&d.S&&d.S.Q){S=d.S;draw()}else menu()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+
+}
+</script>
+</body>
+</html>
